@@ -5,12 +5,12 @@
 using namespace std;
 
 void hienThiDongHo(const CTime& t) {
-    cout << "\033[s"
-         << "\033[1;65H"
-         << "\033[1;33m"
-         << "[" << t << "]"
-         << "\033[0m"
-         << "\033[u"
+    cout << "\033[s"            // Lưu vị trí con trỏ hiện tại
+         << "\033[1;65H"        // Di chuyển con trỏ lên góc trên phải (dòng 1, cột 65)
+         << "\033[1;33m"        // Chỉnh màu vàng đậm
+         << "[" << t << "]"     // In thời gian
+         << "\033[0m"           // Reset màu
+         << "\033[u"            // Trả con trỏ về vị trí đã lưu
          << flush;
 }
 
