@@ -21,14 +21,30 @@ int main() {
     cout << "\nThoi diem vua nhap: " << t << "\n\n";
 
     int giayThem, giayBot;
-    cout << "Nhap so giay can cong: "; cin >> giayThem;
-    cout << "Nhap so giay can tru : "; cin >> giayBot;
+    while (true) {
+        cout << "Nhap so giay can cong (> 0): "; cin >> giayThem;
+        if (cin.fail() || giayThem <= 0) {
+            cin.clear(); cin.ignore(10000, '\n');
+            cout << "  -> Gia tri khong hop le! Nhap lai.\n";
+            continue;
+        }
+        break;
+    }
+    while (true) {
+        cout << "Nhap so giay can tru  (> 0): "; cin >> giayBot;
+        if (cin.fail() || giayBot <= 0) {
+            cin.clear(); cin.ignore(10000, '\n');
+            cout << "  -> Gia tri khong hop le! Nhap lai.\n";
+            continue;
+        }
+        break;
+    }
 
     cout << "\nt + " << giayThem << " giay = " << (t + giayThem) << "\n";
     cout << "t - " << giayBot   << " giay = " << (t - giayBot)   << "\n";
 
     cout << "\nDong ho chay 10 giay (goc tren phai)\n";
-    cout << "Nhan Enter de bat dau..."; cin.ignore(); cin.get();
+    cout << "Nhan Enter de bat dau..."; cin.ignore(10000, '\n'); cin.get();
 
     CTime clock(0, 0, 0);
     for (int i = 0; i < 10; i++) {

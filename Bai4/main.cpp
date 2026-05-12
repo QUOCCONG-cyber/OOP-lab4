@@ -18,17 +18,52 @@ int main() {
     cout << "Ngay 2: " << d2 << "\n\n";
 
     int ngayThem, ngayBot;
-    cout << "Nhap so ngay can cong: "; cin >> ngayThem;
-    cout << "Nhap so ngay can tru : "; cin >> ngayBot;
+    while (true) {
+        cout << "Nhap so ngay can cong (> 0): "; cin >> ngayThem;
+        if (cin.fail() || ngayThem <= 0) {
+            cin.clear(); cin.ignore(10000, '\n');
+            cout << "  -> Gia tri khong hop le! Nhap lai.\n";
+            continue;
+        }
+        break;
+    }
+    while (true) {
+        cout << "Nhap so ngay can tru  (> 0): "; cin >> ngayBot;
+        if (cin.fail() || ngayBot <= 0) {
+            cin.clear(); cin.ignore(10000, '\n');
+            cout << "  -> Gia tri khong hop le! Nhap lai.\n";
+            continue;
+        }
+        break;
+    }
 
     cout << "\nD1 + " << ngayThem << " ngay = " << (d1 + ngayThem) << "\n";
     cout << "D1 - " << ngayBot   << " ngay = " << (d1 - ngayBot)   << "\n";
     cout << "Khoang cach (D2 - D1) = " << (d2 - d1) << " ngay\n";
 
     cout << "\nBai toan ngan hang\n";
-    double goc, laiSuatNam;
-    cout << "So tien gui (VND): "; cin >> goc;
-    cout << "Lai suat/nam (vd 0.065 cho 6.5%): "; cin >> laiSuatNam;
+
+    double goc;
+    while (true) {
+        cout << "So tien gui (VND, > 0): "; cin >> goc;
+        if (cin.fail() || goc <= 0) {
+            cin.clear(); cin.ignore(10000, '\n');
+            cout << "  -> Gia tri khong hop le! Nhap lai.\n";
+            continue;
+        }
+        break;
+    }
+
+    double laiSuatNam;
+    while (true) {
+        cout << "Lai suat/nam (vd 0.065 cho 6.5%, > 0): "; cin >> laiSuatNam;
+        if (cin.fail() || laiSuatNam <= 0) {
+            cin.clear(); cin.ignore(10000, '\n');
+            cout << "  -> Gia tri khong hop le! Nhap lai.\n";
+            continue;
+        }
+        break;
+    }
 
     CDate ngayGui, ngayRut;
     cout << "Ngay gui:\n"; cin >> ngayGui;
