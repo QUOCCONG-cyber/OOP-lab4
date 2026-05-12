@@ -41,6 +41,15 @@ int main() {
     cout << "D1 - " << ngayBot   << " ngay = " << (d1 - ngayBot)   << "\n";
     cout << "Khoang cach (D2 - D1) = " << (d2 - d1) << " ngay\n";
 
+    CDate tmp = d1;
+    cout << "\nPrefix ++d1: " << ++tmp << "\n";
+    tmp = d1;
+    cout << "Postfix d1++: " << tmp++ << " (sau do d1 thanh " << tmp << ")\n";
+    tmp = d1;
+    cout << "Prefix --d1: " << --tmp << "\n";
+    tmp = d1;
+    cout << "Postfix d1--: " << tmp-- << " (sau do d1 thanh " << tmp << ")\n";
+
     cout << "\nBai toan ngan hang\n";
 
     double goc;

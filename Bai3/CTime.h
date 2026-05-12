@@ -21,6 +21,11 @@ public:
     CTime operator+(int n) const;
     CTime operator-(int n) const;
 
+    CTime& operator++();    // ++t
+    CTime  operator++(int); // t++
+    CTime& operator--();    // --t
+    CTime  operator--(int); // t--
+
     friend ostream& operator<<(ostream& os, const CTime& t);
     friend istream& operator>>(istream& is, CTime& t);
 };

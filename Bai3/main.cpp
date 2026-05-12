@@ -43,14 +43,23 @@ int main() {
     cout << "\nt + " << giayThem << " giay = " << (t + giayThem) << "\n";
     cout << "t - " << giayBot   << " giay = " << (t - giayBot)   << "\n";
 
+    CTime t2 = t;
+    cout << "\nPrefix ++t: " << ++t2 << "\n";
+    t2 = t;
+    cout << "Postfix t++: " << t2++ << " (sau do t thanh " << t2 << ")\n";
+    t2 = t;
+    cout << "Prefix --t: " << --t2 << "\n";
+    t2 = t;
+    cout << "Postfix t--: " << t2-- << " (sau do t thanh " << t2 << ")\n";
+
     cout << "\nDong ho chay 10 giay (goc tren phai)\n";
     cout << "Nhan Enter de bat dau..."; cin.ignore(10000, '\n'); cin.get();
 
-    CTime clock(0, 0, 0);
+    CTime clock = t;
     for (int i = 0; i < 10; i++) {
         hienThiDongHo(clock);
         cout << "\r  Giay thu " << i + 1 << " / 10" << flush;
-        clock = clock + 1;
+        clock++;
         this_thread::sleep_for(chrono::seconds(1));
     }
     hienThiDongHo(clock);

@@ -68,6 +68,28 @@ long long CDate::operator-(const CDate& other) const {
     return soNgayTuGoc(*this) - soNgayTuGoc(other);
 }
 
+CDate& CDate::operator++() {
+    tangMotNgay();
+    return *this;
+}
+
+CDate CDate::operator++(int) {
+    CDate cu(*this);
+    tangMotNgay();
+    return cu;
+}
+
+CDate& CDate::operator--() {
+    giamMotNgay();
+    return *this;
+}
+
+CDate CDate::operator--(int) {
+    CDate cu(*this);
+    giamMotNgay();
+    return cu;
+}
+
 ostream& operator<<(ostream& os, const CDate& d) {
     os << setw(2) << setfill('0') << d.ngay  << "/"
        << setw(2) << setfill('0') << d.thang << "/"

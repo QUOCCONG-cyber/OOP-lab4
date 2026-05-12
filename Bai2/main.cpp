@@ -21,11 +21,7 @@ int main() {
     cout << "A >  B ? " << (a >  b ? "Dung" : "Sai") << "\n";
     cout << "A <  B ? " << (a <  b ? "Dung" : "Sai") << "\n";
 
-    // Số nguyên là phân số đặc biệt (mẫu = 1)
-    long long n = 5;
-    cPhanSo soNguyen(n);
-    cout << "\nSo nguyen " << n << " bieu dien la phan so: " << soNguyen << "\n";
-    cout << "A + " << n << " = " << (a + soNguyen) << "\n";
+
 
     return 0;
 }

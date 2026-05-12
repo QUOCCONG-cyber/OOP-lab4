@@ -25,6 +25,11 @@ public:
     CDate operator-(int soNgay) const;
     long long operator-(const CDate& other) const;
 
+    CDate& operator++();    // ++d
+    CDate  operator++(int); // d++
+    CDate& operator--();    // --d
+    CDate  operator--(int); // d--
+
     friend ostream& operator<<(ostream& os, const CDate& d);
     friend istream& operator>>(istream& is, CDate& d);
 };

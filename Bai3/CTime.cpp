@@ -29,6 +29,32 @@ CTime CTime::operator-(int n) const {
     return *this + (-n);
 }
 
+CTime& CTime::operator++() {
+    giay++;
+    chuanHoa();
+    return *this;
+}
+
+CTime CTime::operator++(int) {
+    CTime cu(*this);
+    giay++;
+    chuanHoa();
+    return cu;
+}
+
+CTime& CTime::operator--() {
+    giay--;
+    chuanHoa();
+    return *this;
+}
+
+CTime CTime::operator--(int) {
+    CTime cu(*this);
+    giay--;
+    chuanHoa();
+    return cu;
+}
+
 ostream& operator<<(ostream& os, const CTime& t) {
     os << setw(2) << setfill('0') << t.gio  << ":"
        << setw(2) << setfill('0') << t.phut << ":"
